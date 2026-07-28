@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio profesional de Agustín Tomás Paulise Vázquez — Cloud Core Network Engineer, Team Leader y Licenciado en Gestión de Tecnología de la Información." />
+  <meta name="theme-color" content="#07111f" />
+  <title>Agustín Paulise | Cloud, Networks & Automation</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0b1728;
+      --panel: rgba(15, 32, 52, 0.74);
+      --panel-solid: #0f2034;
+      --text: #f3f7fb;
+      --muted: #a7b6c8;
+      --line: rgba(255, 255, 255, 0.10);
+      --accent: #62e6d2;
+      --accent-2: #f7b955;
+      --accent-3: #7aa7ff;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(98, 230, 210, 0.12), transparent 27%),
+        radial-gradient(circle at 87% 14%, rgba(122, 167, 255, 0.11), transparent 25%),
+        radial-gradient(circle at 55% 82%, rgba(247, 185, 85, 0.08), transparent 30%),
+        var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; display: block; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .028;
+      z-index: 100;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.72'/%3E%3C/svg%3E");
+    }
+
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 17, 31, .78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: grid; place-items: center;
+      color: #06121d;
+      background: linear-gradient(135deg, var(--accent), #b7fff5);
+      box-shadow: 0 10px 30px rgba(98, 230, 210, .24);
+      font-size: 14px;
+    }
+    .brand span:last-child { display: none; }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle, .menu-toggle {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .menu-toggle { display: none; }
+
+    .hero { padding: 80px 0 54px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid rgba(98,230,210,.23);
+      background: rgba(98,230,210,.07);
+      color: #b8fff5;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: .02em;
+    }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+
+    h1 {
+      margin: 24px 0 18px;
+      font-size: clamp(46px, 7vw, 82px);
+      line-height: .98;
+      letter-spacing: -.055em;
+      max-width: 900px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff 0%, #c9fff7 48%, #ffd89a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-role { font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; color: var(--accent); margin-bottom: 18px; }
+    .hero-copy { max-width: 700px; font-size: 18px; color: var(--muted); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      min-height: 48px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 0 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      font-weight: 800;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #9cf8ea); color: #06121d; border-color: transparent; }
+    .btn-secondary { background: rgba(255,255,255,.045); }
+    .btn-ghost { color: var(--muted); }
+
+    .hero-mini { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; color: var(--muted); font-size: 14px; }
+    .hero-mini span { display: inline-flex; align-items: center; gap: 8px; }
+    .mini-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent-2); }
+
+    .portrait-wrap { position: relative; }
+    .portrait-card {
+      position: relative;
+      padding: 18px;
+      border-radius: 34px;
+      background: linear-gradient(155deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      transform: rotate(1.4deg);
+    }
+    .portrait-card::before {
+      content: "";
+      position: absolute;
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      background: var(--accent);
+      filter: blur(70px);
+      opacity: .22;
+      top: -18px; right: -22px;
+    }
+    .portrait-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; filter: saturate(.9) contrast(1.03); }
+    .portrait-label {
+      position: absolute;
+      left: -28px;
+      bottom: 28px;
+      padding: 14px 17px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(7,17,31,.86);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+    .portrait-label strong { display: block; font-size: 15px; }
+    .portrait-label small { color: var(--muted); }
+
+    .stats { padding: 18px 0 82px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat {
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      border-radius: 18px;
+    }
+    .stat strong { display: block; font-size: 25px; letter-spacing: -.03em; }
+    .stat span { color: var(--muted); font-size: 14px; }
+
+    section { padding: 88px 0; }
+    .section-head { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; margin-bottom: 42px; }
+    .kicker { color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: .13em; font-size: 12px; }
+    h2 { margin: 10px 0 0; font-size: clamp(34px, 5vw, 55px); line-height: 1.05; letter-spacing: -.045em; }
+    .section-intro { color: var(--muted); font-size: 17px; margin: 4px 0 0; }
+
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; }
+    .glass {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(0,0,0,.13);
+    }
+    .about-main { padding: 34px; }
+    .about-main p { margin: 0 0 16px; color: #c7d3df; font-size: 17px; }
+    .about-side { padding: 28px; display: grid; gap: 15px; }
+    .value-item { padding: 18px; border-radius: 17px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    .value-item strong { display: block; margin-bottom: 5px; }
+    .value-item span { color: var(--muted); font-size: 14px; }
+
+    .timeline { position: relative; display: grid; gap: 18px; }
+    .timeline::before { content: ""; position: absolute; left: 22px; top: 18px; bottom: 18px; width: 1px; background: linear-gradient(var(--accent), rgba(255,255,255,.08)); }
+    .timeline-item { position: relative; padding-left: 64px; }
+    .timeline-dot {
+      position: absolute; left: 13px; top: 28px;
+      width: 19px; height: 19px; border-radius: 50%;
+      background: var(--bg);
+      border: 5px solid var(--accent);
+      box-shadow: 0 0 0 6px rgba(98,230,210,.08);
+    }
+    .timeline-card { padding: 28px; }
+    .timeline-top { display: flex; justify-content: space-between; gap: 24px; align-items: start; }
+    .timeline-card h3 { margin: 0; font-size: 22px; }
+    .company { color: var(--accent-2); font-weight: 800; margin-top: 4px; }
+    .date { color: var(--muted); white-space: nowrap; font-size: 14px; }
+    .timeline-card ul { color: var(--muted); margin: 20px 0 0; padding-left: 20px; }
+    .timeline-card li + li { margin-top: 8px; }
+
+    .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .case-card { position: relative; padding: 28px; overflow: hidden; min-height: 330px; }
+    .case-card::after { content: ""; position: absolute; width: 120px; height: 120px; right: -50px; bottom: -50px; border-radius: 50%; background: var(--accent-3); filter: blur(45px); opacity: .16; }
+    .case-number { color: var(--accent); font-size: 13px; font-weight: 850; letter-spacing: .12em; }
+    .case-card h3 { font-size: 23px; line-height: 1.15; margin: 14px 0; }
+    .case-card p { color: var(--muted); font-size: 15px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .tag { padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); color: #d3dde6; font-size: 12px; background: rgba(255,255,255,.035); }
+    .confidential { margin-top: 20px; color: #8192a6; font-size: 13px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .skill-group { padding: 28px; }
+    .skill-group h3 { margin: 0 0 18px; font-size: 20px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip { padding: 9px 11px; border-radius: 11px; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: #cbd6e1; font-size: 13px; }
+
+    .education-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .education-card { padding: 30px; }
+    .education-card h3 { margin: 0 0 5px; font-size: 24px; }
+    .education-card p { color: var(--muted); margin: 6px 0; }
+    .education-badge { display: inline-flex; margin-top: 16px; padding: 7px 10px; border-radius: 999px; color: #081520; background: var(--accent-2); font-weight: 850; font-size: 12px; }
+
+    .goals {
+      padding: 44px;
+      border-radius: 30px;
+      background:
+        linear-gradient(130deg, rgba(98,230,210,.14), rgba(122,167,255,.08) 48%, rgba(247,185,85,.10)),
+        var(--panel-solid);
+      border: 1px solid rgba(255,255,255,.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .goals h2 { max-width: 820px; }
+    .goals p { max-width: 830px; color: #c8d4df; font-size: 18px; }
+    .goal-paths { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .goal-paths span { padding: 10px 13px; border-radius: 999px; background: rgba(7,17,31,.55); border: 1px solid var(--line); }
+
+    .contact-card { padding: 42px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
+    .contact-card h2 { margin: 0 0 12px; }
+    .contact-card p { color: var(--muted); max-width: 700px; }
+    .contact-actions { display: flex; flex-direction: column; gap: 10px; min-width: 220px; }
+
+    footer { padding: 30px 0 46px; color: #7f90a4; font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+      opacity: 0; pointer-events: none;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #11243a;
+      box-shadow: var(--shadow);
+      transition: .25s ease;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .about-grid, .education-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 42px; }
+      .portrait-wrap { max-width: 580px; margin-inline: auto; width: 100%; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-head { grid-template-columns: 1fr; gap: 18px; }
+      .case-grid { grid-template-columns: 1fr; }
+      .case-card { min-height: unset; }
+      .contact-card { grid-template-columns: 1fr; }
+      .contact-actions { flex-direction: row; flex-wrap: wrap; }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px; left: 14px; right: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: rgba(7,17,31,.97);
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px; border-radius: 10px; }
+      .nav-links a:hover { background: rgba(255,255,255,.04); }
+      .menu-toggle { display: block; }
+      .hero { padding-top: 58px; }
+      .hero-actions .btn { width: 100%; }
+      .portrait-label { left: 12px; bottom: 12px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .timeline-top { flex-direction: column; gap: 7px; }
+      .date { white-space: normal; }
+      .contact-card, .goals { padding: 28px; }
+      .contact-actions { flex-direction: column; }
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      section { padding: 70px 0; }
+      .about-main, .about-side, .timeline-card, .case-card, .skill-group, .education-card { padding: 23px; }
+      .timeline-item { padding-left: 48px; }
+      .timeline::before { left: 15px; }
+      .timeline-dot { left: 6px; }
+      .brand span:last-child { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <span class="brand-mark">AP</span>
+        <span>Agustín Paulise</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#perfil" data-i18n="navProfile">Perfil</a>
+        <a href="#experiencia" data-i18n="navExperience">Experiencia</a>
+        <a href="#casos" data-i18n="navCases">Casos</a>
+        <a href="#habilidades" data-i18n="navSkills">Habilidades</a>
+        <a href="#contacto" data-i18n="navContact">Contacto</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" aria-label="Cambiar idioma">EN</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="availability">Abierto a oportunidades en Cloud, DevOps y Automation</span></div>
+          <h1><span class="gradient-text">Agustín Tomás<br />Paulise Vázquez</span></h1>
+          <div class="hero-role" data-i18n="heroRole">Cloud Core Network Engineer · Team Leader</div>
+          <p class="hero-copy" data-i18n="heroCopy">Conecto infraestructura crítica, cloud y automatización para convertir operaciones complejas en servicios más confiables, claros y escalables.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#casos" data-i18n="viewWork">Ver mi trabajo</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/agust%C3%ADn-tom%C3%A0s-paulise-v%C3%A1zquez-653850236" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/ApauliseDev" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          <div class="hero-mini">
+            <span><i class="mini-dot"></i>Buenos Aires, Argentina</span>
+            <span><i class="mini-dot"></i><span data-i18n="degreeMini">Licenciado en Gestión de Tecnología de la Información</span></span>
+          </div>
+        </div>
+        <div class="portrait-wrap reveal">
+          <div class="portrait-card">
+            <img src="assets/profile.webp" alt="Retrato profesional de Agustín Paulise" />
+            <div class="portrait-label">
+              <strong data-i18n="portraitTitle">Tecnología con visión de negocio</strong>
+              <small data-i18n="portraitText">Cloud · Networks · Automation</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container stats-grid reveal">
+        <div class="stat"><strong>4G / 5G</strong><span data-i18n="stat1">Operaciones de Core Network</span></div>
+        <div class="stat"><strong>Team Lead</strong><span data-i18n="stat2">Coordinación técnica y operativa</span></div>
+        <div class="stat"><strong>42 / 42</strong><span data-i18n="stat3">Materias aprobadas en UADE</span></div>
+        <div class="stat"><strong>Cloud + Code</strong><span data-i18n="stat4">Próximo capítulo profesional</span></div>
+      </div>
+    </div>
+
+    <section id="perfil">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker" data-i18n="profileKicker">Mi perfil</div><h2 data-i18n="profileTitle">Ingeniería, liderazgo y mejora continua.</h2></div>
+          <p class="section-intro" data-i18n="profileIntro">Mi experiencia combina operación de infraestructura crítica, análisis técnico, coordinación de equipos y una mirada orientada a transformar procesos con tecnología.</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-main glass reveal">
+            <p data-i18n="aboutP1">Soy Licenciado en Gestión de Tecnología de la Información y actualmente trabajo en Huawei Argentina como Cloud Core Network Engineer y Team Leader. Participo en operaciones sobre redes core 4G/5G, entornos cloud, funciones de red virtualizadas e implementaciones de Data Center.</p>
+            <p data-i18n="aboutP2">En el día a día coordino prioridades, analizo riesgos, preparo procedimientos técnicos, acompaño cambios en producción y colaboro con clientes y equipos especializados. Me interesa especialmente reducir la complejidad mediante automatización, observabilidad, documentación clara y buenas prácticas operativas.</p>
+            <p data-i18n="aboutP3">Mi objetivo es llevar esta base hacia roles donde converjan Cloud Engineering, DevOps, Platform Engineering, SRE y desarrollo orientado a automatización.</p>
+          </article>
+          <aside class="about-side glass reveal">
+            <div class="value-item"><strong data-i18n="value1Title">Pensamiento analítico</strong><span data-i18n="value1Text">Desarmo problemas complejos, identifico riesgos y estructuro decisiones.</span></div>
+            <div class="value-item"><strong data-i18n="value2Title">Ownership</strong><span data-i18n="value2Text">Me hago cargo del proceso: preparación, ejecución, validación y seguimiento.</span></div>
+            <div class="value-item"><strong data-i18n="value3Title">Adaptabilidad</strong><span data-i18n="value3Text">Aprendo rápido y me muevo con comodidad entre infraestructura, negocio y código.</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker" data-i18n="experienceKicker">Experiencia</div><h2 data-i18n="experienceTitle">Una evolución desde soporte TI hacia infraestructura crítica y liderazgo.</h2></div>
+          <p class="section-intro" data-i18n="experienceIntro">Cada etapa sumó una capa distinta: troubleshooting, consultoría, operaciones de red, cloud, comunicación con clientes y conducción de equipo.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card glass">
+              <div class="timeline-top">
+                <div><h3 data-i18n="huaweiRole">Cloud Core Network Engineer · Team Leader</h3><div class="company">Huawei Argentina</div></div>
+                <div class="date" data-i18n="huaweiDate">Dic. 2024 — Actualidad</div>
+              </div>
+              <ul>
+                <li data-i18n="huawei1">Coordino tareas, prioridades, tickets, órdenes, riesgos y seguimiento operativo dentro del equipo de Core Network.</li>
+                <li data-i18n="huawei2">Participo en operaciones sobre infraestructura core 4G/5G y soluciones desplegadas en entornos cloud, cuidando disponibilidad y rendimiento.</li>
+                <li data-i18n="huawei3">Preparo y reviso MOPs, RFCs, prerrequisitos, planes de rollback, validaciones pre/post y reportes para cambios críticos.</li>
+                <li data-i18n="huawei4">Colaboro en implementaciones de Data Center, análisis de alarmas y logs, monitoreo con Grafana y coordinación con clientes y equipos R&D.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card glass">
+              <div class="timeline-top">
+                <div><h3 data-i18n="paradigmaRole">Programa de Jóvenes Profesionales · Consultoría Integral</h3><div class="company">Paradigma Sociedad de Soluciones</div></div>
+                <div class="date" data-i18n="paradigmaDate">Jul. 2024 — Dic. 2024</div>
+              </div>
+              <ul>
+                <li data-i18n="paradigma1">Apliqué metodologías estructuradas de resolución de problemas a casos y proyectos reales de tecnología.</li>
+                <li data-i18n="paradigma2">Trabajé en equipos multidisciplinarios, analizando necesidades de clientes y proponiendo soluciones técnicas.</li>
+                <li data-i18n="paradigma3">Fortalecí comunicación, pensamiento crítico y capacidad para traducir desafíos de negocio en acciones concretas.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <span class="timeline-dot"></span>
+            <div class="timeline-card glass">
+              <div class="timeline-top">
+                <div><h3 data-i18n="servierRole">IT Help Desk Intern · Sistemas</h3><div class="company">Servier Argentina</div></div>
+                <div class="date" data-i18n="servierDate">Dic. 2023 — Jul. 2024</div>
+              </div>
+              <ul>
+                <li data-i18n="servier1">Brindé soporte de primer nivel sobre hardware, software y conectividad para usuarios internos.</li>
+                <li data-i18n="servier2">Diagnostiqué incidentes mediante procesos de ticketing y troubleshooting estructurado.</li>
+                <li data-i18n="servier3">Documenté procedimientos y guías para mejorar continuidad operativa y transferencia de conocimiento.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="casos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker" data-i18n="casesKicker">Casos de experiencia</div><h2 data-i18n="casesTitle">Cómo trabajo frente a desafíos reales.</h2></div>
+          <p class="section-intro" data-i18n="casesIntro">Los ejemplos se presentan a nivel general para respetar la confidencialidad de clientes, arquitecturas y ambientes productivos.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case-card glass reveal">
+            <div class="case-number">CASE 01</div>
+            <h3 data-i18n="case1Title">Cambios críticos sobre Core 4G/5G</h3>
+            <p data-i18n="case1Text">Analizo guías técnicas, dependencias y riesgos; convierto esa información en procedimientos ejecutables con prerrequisitos, checkpoints, rollback y validaciones posteriores.</p>
+            <div class="tag-row"><span class="tag">MOP</span><span class="tag">RFC</span><span class="tag">Risk Management</span><span class="tag">4G/5G</span></div>
+          </article>
+          <article class="case-card glass reveal">
+            <div class="case-number">CASE 02</div>
+            <h3 data-i18n="case2Title">Operación cloud y observabilidad</h3>
+            <p data-i18n="case2Text">Investigo alarmas, logs, métricas y relaciones entre componentes para construir una visión clara del incidente y facilitar decisiones rápidas entre múltiples equipos.</p>
+            <div class="tag-row"><span class="tag">Cloud</span><span class="tag">Grafana</span><span class="tag">Logs</span><span class="tag">Troubleshooting</span></div>
+          </article>
+          <article class="case-card glass reveal">
+            <div class="case-number">CASE 03</div>
+            <h3 data-i18n="case3Title">Automatización y estandarización</h3>
+            <p data-i18n="case3Text">Identifico tareas repetitivas y las transformo en checklists, scripts, plantillas o flujos más consistentes para reducir errores manuales y mejorar la trazabilidad.</p>
+            <div class="tag-row"><span class="tag">Python</span><span class="tag">Automation</span><span class="tag">DevOps</span><span class="tag">Documentation</span></div>
+          </article>
+        </div>
+        <p class="confidential reveal" data-i18n="confidentialNote">Nota: este portfolio evita publicar nombres de clientes, direcciones IP, topologías, versiones sensibles o información operativa confidencial.</p>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker" data-i18n="skillsKicker">Stack & capacidades</div><h2 data-i18n="skillsTitle">Un perfil puente entre infraestructura, automatización y negocio.</h2></div>
+          <p class="section-intro" data-i18n="skillsIntro">Mi fortaleza no está solo en conocer herramientas, sino en conectarlas con problemas reales y trabajar de punta a punta.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-group glass reveal"><h3 data-i18n="skillGroup1">Cloud & Networking</h3><div class="chips"><span class="chip">4G/5G Core Network</span><span class="chip">Cloud Infrastructure</span><span class="chip">Virtualized Network Functions</span><span class="chip">Data Centers</span><span class="chip">Network Operations</span><span class="chip">Troubleshooting</span></div></article>
+          <article class="skill-group glass reveal"><h3 data-i18n="skillGroup2">Automation & Development</h3><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">HTML / CSS</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Git / GitHub</span><span class="chip">DevOps Fundamentals</span></div></article>
+          <article class="skill-group glass reveal"><h3 data-i18n="skillGroup3">Data & Observability</h3><div class="chips"><span class="chip">Grafana</span><span class="chip">Log Analysis</span><span class="chip">SQL Server</span><span class="chip">Power BI</span><span class="chip">Operational Reporting</span></div></article>
+          <article class="skill-group glass reveal"><h3 data-i18n="skillGroup4">Leadership & Delivery</h3><div class="chips"><span class="chip">Team Coordination</span><span class="chip">Incident Management</span><span class="chip">Change Management</span><span class="chip">MOP / RFC</span><span class="chip">Customer Communication</span><span class="chip">Technical Documentation</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="educacion">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><div class="kicker" data-i18n="educationKicker">Formación</div><h2 data-i18n="educationTitle">Base académica sólida, aprendizaje en movimiento.</h2></div>
+          <p class="section-intro" data-i18n="educationIntro">La universidad me dio una mirada integral sobre tecnología, sistemas, procesos y negocio; la experiencia profesional convirtió esa base en criterio práctico.</p>
+        </div>
+        <div class="education-grid">
+          <article class="education-card glass reveal">
+            <h3 data-i18n="degreeTitle">Licenciatura en Gestión de Tecnología de la Información</h3>
+            <p>Universidad Argentina de la Empresa (UADE)</p>
+            <p data-i18n="degreeDate">2022 — 2026 · 42/42 materias aprobadas</p>
+            <span class="education-badge" data-i18n="graduateBadge">GRADUADO</span>
+          </article>
+          <article class="education-card glass reveal">
+            <h3 data-i18n="courseTitle">Introducción a DevOps</h3>
+            <p>EducaciónIT</p>
+            <p data-i18n="languages">Idiomas: español nativo · inglés avanzado</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="goals reveal">
+          <div class="kicker" data-i18n="goalsKicker">Próximo desafío</div>
+          <h2 data-i18n="goalsTitle">Construir soluciones donde cloud, automatización y software se encuentren.</h2>
+          <p data-i18n="goalsText">Busco ampliar mi horizonte más allá de telecomunicaciones, capitalizando mi experiencia en entornos críticos para crecer en posiciones técnicas con mayor cercanía al código, la arquitectura cloud y la mejora de plataformas.</p>
+          <div class="goal-paths"><span>Cloud Engineering</span><span>DevOps</span><span>Platform Engineering</span><span>SRE</span><span>Automation</span><span>Backend / APIs</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="contact-card glass reveal">
+          <div>
+            <div class="kicker" data-i18n="contactKicker">Contacto</div>
+            <h2 data-i18n="contactTitle">¿Hablamos sobre el próximo desafío?</h2>
+            <p data-i18n="contactText">Estoy interesado en oportunidades donde pueda aportar experiencia operativa, liderazgo y mentalidad de automatización mientras sigo creciendo en cloud y desarrollo.</p>
+          </div>
+          <div class="contact-actions">
+            <button class="btn btn-primary" id="copyEmail" type="button" data-i18n="copyEmail">Copiar email</button>
+            <a class="btn btn-secondary" href="mailto:paggustintomas@gmail.com">paggustintomas@gmail.com</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/agust%C3%ADn-tom%C3%A0s-paulise-v%C3%A1zquez-653850236" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/ApauliseDev" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Agustín Tomás Paulise Vázquez</span>
+      <span data-i18n="footerText">Diseñado para mostrar experiencia real sin exponer información confidencial.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" data-i18n="toastText">Email copiado</div>
+
+  <script>
+    const translations = {
+      es: {
+        navProfile: "Perfil", navExperience: "Experiencia", navCases: "Casos", navSkills: "Habilidades", navContact: "Contacto",
+        availability: "Abierto a oportunidades en Cloud, DevOps y Automation",
+        heroRole: "Cloud Core Network Engineer · Team Leader",
+        heroCopy: "Conecto infraestructura crítica, cloud y automatización para convertir operaciones complejas en servicios más confiables, claros y escalables.",
+        viewWork: "Ver mi trabajo", downloadES: "CV en español", downloadEN: "CV in English",
+        degreeMini: "Licenciado en Gestión de Tecnología de la Información",
+        portraitTitle: "Tecnología con visión de negocio", portraitText: "Cloud · Networks · Automation",
+        stat1: "Operaciones de Core Network", stat2: "Coordinación técnica y operativa", stat3: "Materias aprobadas en UADE", stat4: "Próximo capítulo profesional",
+        profileKicker: "Mi perfil", profileTitle: "Ingeniería, liderazgo y mejora continua.",
+        profileIntro: "Mi experiencia combina operación de infraestructura crítica, análisis técnico, coordinación de equipos y una mirada orientada a transformar procesos con tecnología.",
+        aboutP1: "Soy Licenciado en Gestión de Tecnología de la Información y actualmente trabajo en Huawei Argentina como Cloud Core Network Engineer y Team Leader. Participo en operaciones sobre redes core 4G/5G, entornos cloud, funciones de red virtualizadas e implementaciones de Data Center.",
+        aboutP2: "En el día a día coordino prioridades, analizo riesgos, preparo procedimientos técnicos, acompaño cambios en producción y colaboro con clientes y equipos especializados. Me interesa especialmente reducir la complejidad mediante automatización, observabilidad, documentación clara y buenas prácticas operativas.",
+        aboutP3: "Mi objetivo es llevar esta base hacia roles donde converjan Cloud Engineering, DevOps, Platform Engineering, SRE y desarrollo orientado a automatización.",
+        value1Title: "Pensamiento analítico", value1Text: "Desarmo problemas complejos, identifico riesgos y estructuro decisiones.",
+        value2Title: "Ownership", value2Text: "Me hago cargo del proceso: preparación, ejecución, validación y seguimiento.",
+        value3Title: "Adaptabilidad", value3Text: "Aprendo rápido y me muevo con comodidad entre infraestructura, negocio y código.",
+        experienceKicker: "Experiencia", experienceTitle: "Una evolución desde soporte TI hacia infraestructura crítica y liderazgo.", experienceIntro: "Cada etapa sumó una capa distinta: troubleshooting, consultoría, operaciones de red, cloud, comunicación con clientes y conducción de equipo.",
+        huaweiRole: "Cloud Core Network Engineer · Team Leader", huaweiDate: "Dic. 2024 — Actualidad",
+        huawei1: "Coordino tareas, prioridades, tickets, órdenes, riesgos y seguimiento operativo dentro del equipo de Core Network.",
+        huawei2: "Participo en operaciones sobre infraestructura core 4G/5G y soluciones desplegadas en entornos cloud, cuidando disponibilidad y rendimiento.",
+        huawei3: "Preparo y reviso MOPs, RFCs, prerrequisitos, planes de rollback, validaciones pre/post y reportes para cambios críticos.",
+        huawei4: "Colaboro en implementaciones de Data Center, análisis de alarmas y logs, monitoreo con Grafana y coordinación con clientes y equipos R&D.",
+        paradigmaRole: "Programa de Jóvenes Profesionales · Consultoría Integral", paradigmaDate: "Jul. 2024 — Dic. 2024",
+        paradigma1: "Apliqué metodologías estructuradas de resolución de problemas a casos y proyectos reales de tecnología.",
+        paradigma2: "Trabajé en equipos multidisciplinarios, analizando necesidades de clientes y proponiendo soluciones técnicas.",
+        paradigma3: "Fortalecí comunicación, pensamiento crítico y capacidad para traducir desafíos de negocio en acciones concretas.",
+        servierRole: "IT Help Desk Intern · Sistemas", servierDate: "Dic. 2023 — Jul. 2024",
+        servier1: "Brindé soporte de primer nivel sobre hardware, software y conectividad para usuarios internos.",
+        servier2: "Diagnostiqué incidentes mediante procesos de ticketing y troubleshooting estructurado.",
+        servier3: "Documenté procedimientos y guías para mejorar continuidad operativa y transferencia de conocimiento.",
+        casesKicker: "Casos de experiencia", casesTitle: "Cómo trabajo frente a desafíos reales.", casesIntro: "Los ejemplos se presentan a nivel general para respetar la confidencialidad de clientes, arquitecturas y ambientes productivos.",
+        case1Title: "Cambios críticos sobre Core 4G/5G", case1Text: "Analizo guías técnicas, dependencias y riesgos; convierto esa información en procedimientos ejecutables con prerrequisitos, checkpoints, rollback y validaciones posteriores.",
+        case2Title: "Operación cloud y observabilidad", case2Text: "Investigo alarmas, logs, métricas y relaciones entre componentes para construir una visión clara del incidente y facilitar decisiones rápidas entre múltiples equipos.",
+        case3Title: "Automatización y estandarización", case3Text: "Identifico tareas repetitivas y las transformo en checklists, scripts, plantillas o flujos más consistentes para reducir errores manuales y mejorar la trazabilidad.",
+        confidentialNote: "Nota: este portfolio evita publicar nombres de clientes, direcciones IP, topologías, versiones sensibles o información operativa confidencial.",
+        skillsKicker: "Stack & capacidades", skillsTitle: "Un perfil puente entre infraestructura, automatización y negocio.", skillsIntro: "Mi fortaleza no está solo en conocer herramientas, sino en conectarlas con problemas reales y trabajar de punta a punta.",
+        skillGroup1: "Cloud & Networking", skillGroup2: "Automation & Development", skillGroup3: "Data & Observability", skillGroup4: "Leadership & Delivery",
+        educationKicker: "Formación", educationTitle: "Base académica sólida, aprendizaje en movimiento.", educationIntro: "La universidad me dio una mirada integral sobre tecnología, sistemas, procesos y negocio; la experiencia profesional convirtió esa base en criterio práctico.",
+        degreeTitle: "Licenciatura en Gestión de Tecnología de la Información", degreeDate: "2022 — 2026 · 42/42 materias aprobadas", graduateBadge: "GRADUADO", courseTitle: "Introducción a DevOps", languages: "Idiomas: español nativo · inglés avanzado",
+        goalsKicker: "Próximo desafío", goalsTitle: "Construir soluciones donde cloud, automatización y software se encuentren.", goalsText: "Busco ampliar mi horizonte más allá de telecomunicaciones, capitalizando mi experiencia en entornos críticos para crecer en posiciones técnicas con mayor cercanía al código, la arquitectura cloud y la mejora de plataformas.",
+        contactKicker: "Contacto", contactTitle: "¿Hablamos sobre el próximo desafío?", contactText: "Estoy interesado en oportunidades donde pueda aportar experiencia operativa, liderazgo y mentalidad de automatización mientras sigo creciendo en cloud y desarrollo.", copyEmail: "Copiar email", footerText: "Diseñado para mostrar experiencia real sin exponer información confidencial.", toastText: "Email copiado"
+      },
+      en: {
+        navProfile: "Profile", navExperience: "Experience", navCases: "Case studies", navSkills: "Skills", navContact: "Contact",
+        availability: "Open to Cloud, DevOps and Automation opportunities",
+        heroRole: "Cloud Core Network Engineer · Team Leader",
+        heroCopy: "I connect critical infrastructure, cloud and automation to turn complex operations into more reliable, clear and scalable services.",
+        viewWork: "View my work", downloadES: "Spanish CV", downloadEN: "English CV",
+        degreeMini: "Bachelor's Degree in Information Technology Management",
+        portraitTitle: "Technology with business vision", portraitText: "Cloud · Networks · Automation",
+        stat1: "Core Network Operations", stat2: "Technical and operational coordination", stat3: "Completed courses at UADE", stat4: "My next professional chapter",
+        profileKicker: "Profile", profileTitle: "Engineering, leadership and continuous improvement.",
+        profileIntro: "My experience combines critical infrastructure operations, technical analysis, team coordination and a strong focus on improving processes through technology.",
+        aboutP1: "I hold a Bachelor's Degree in Information Technology Management and currently work at Huawei Argentina as a Cloud Core Network Engineer and Team Leader. I support 4G/5G core network operations, cloud environments, virtualized network functions and Data Center implementations.",
+        aboutP2: "My daily work includes coordinating priorities, assessing risks, preparing technical procedures, supporting production changes and collaborating with customers and specialized teams. I am especially interested in reducing complexity through automation, observability, clear documentation and sound operational practices.",
+        aboutP3: "My goal is to bring this foundation into roles where Cloud Engineering, DevOps, Platform Engineering, SRE and automation-focused development converge.",
+        value1Title: "Analytical thinking", value1Text: "I break down complex problems, identify risks and structure decisions.",
+        value2Title: "Ownership", value2Text: "I take responsibility for preparation, execution, validation and follow-up.",
+        value3Title: "Adaptability", value3Text: "I learn quickly and move comfortably between infrastructure, business and code.",
+        experienceKicker: "Experience", experienceTitle: "A path from IT support to critical infrastructure and leadership.", experienceIntro: "Each stage added a different layer: troubleshooting, consulting, network operations, cloud, customer communication and team leadership.",
+        huaweiRole: "Cloud Core Network Engineer · Team Leader", huaweiDate: "Dec. 2024 — Present",
+        huawei1: "I coordinate tasks, priorities, tickets, orders, risks and operational follow-up within the Core Network team.",
+        huawei2: "I support 4G/5G core infrastructure operations and cloud-based solutions, focusing on availability and performance.",
+        huawei3: "I prepare and review MOPs, RFCs, prerequisites, rollback plans, pre/post validations and reports for critical changes.",
+        huawei4: "I contribute to Data Center implementations, alarm and log analysis, Grafana monitoring and coordination with customers and R&D teams.",
+        paradigmaRole: "Young Professionals Program · Comprehensive Consulting", paradigmaDate: "Jul. 2024 — Dec. 2024",
+        paradigma1: "Applied structured problem-solving methodologies to real technology cases and projects.",
+        paradigma2: "Worked in cross-functional teams to analyze client needs and propose technical solutions.",
+        paradigma3: "Strengthened communication, critical thinking and the ability to translate business challenges into concrete actions.",
+        servierRole: "IT Help Desk Intern · Systems", servierDate: "Dec. 2023 — Jul. 2024",
+        servier1: "Provided first-level support for hardware, software and connectivity issues affecting internal users.",
+        servier2: "Diagnosed incidents through structured ticketing and troubleshooting processes.",
+        servier3: "Documented procedures and guides to improve operational continuity and knowledge transfer.",
+        casesKicker: "Experience cases", casesTitle: "How I approach real-world challenges.", casesIntro: "Examples are presented at a high level to protect customer, architecture and production-environment confidentiality.",
+        case1Title: "Critical 4G/5G Core changes", case1Text: "I analyze technical guides, dependencies and risks, then turn that information into executable procedures with prerequisites, checkpoints, rollback and post-change validations.",
+        case2Title: "Cloud operations and observability", case2Text: "I investigate alarms, logs, metrics and component relationships to build a clear incident picture and enable faster decisions across multiple teams.",
+        case3Title: "Automation and standardization", case3Text: "I identify repetitive tasks and convert them into checklists, scripts, templates or more consistent workflows to reduce manual errors and improve traceability.",
+        confidentialNote: "Note: this portfolio does not disclose customer names, IP addresses, topologies, sensitive versions or confidential operational information.",
+        skillsKicker: "Stack & capabilities", skillsTitle: "A bridge between infrastructure, automation and business.", skillsIntro: "My strength is not only knowing tools, but connecting them to real problems and working end to end.",
+        skillGroup1: "Cloud & Networking", skillGroup2: "Automation & Development", skillGroup3: "Data & Observability", skillGroup4: "Leadership & Delivery",
+        educationKicker: "Education", educationTitle: "A solid academic foundation and continuous learning.", educationIntro: "University gave me an integrated view of technology, systems, processes and business; professional experience turned that foundation into practical judgment.",
+        degreeTitle: "Bachelor's Degree in Information Technology Management", degreeDate: "2022 — 2026 · 42/42 courses completed", graduateBadge: "GRADUATE", courseTitle: "Introduction to DevOps", languages: "Languages: native Spanish · advanced English",
+        goalsKicker: "Next challenge", goalsTitle: "Building solutions where cloud, automation and software meet.", goalsText: "I want to broaden my path beyond telecommunications, using my critical-environment experience to grow into technical positions closer to code, cloud architecture and platform improvement.",
+        contactKicker: "Contact", contactTitle: "Let's discuss the next challenge.", contactText: "I am interested in opportunities where I can contribute operational experience, leadership and an automation mindset while continuing to grow in cloud and development.", copyEmail: "Copy email", footerText: "Designed to showcase real experience without exposing confidential information.", toastText: "Email copied"
+      }
+    };
+
+    const langToggle = document.getElementById('langToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const toast = document.getElementById('toast');
+    const safeStorage = {
+      get(key) { try { return localStorage.getItem(key); } catch (_) { return null; } },
+      set(key, value) { try { localStorage.setItem(key, value); } catch (_) {} }
+    };
+    let currentLang = safeStorage.get('portfolio-lang') || 'es';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      langToggle.textContent = lang === 'es' ? 'EN' : 'ES';
+      safeStorage.set('portfolio-lang', lang);
+    }
+
+    langToggle.addEventListener('click', () => setLanguage(currentLang === 'es' ? 'en' : 'es'));
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    document.getElementById('copyEmail').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('paggustintomas@gmail.com');
+      } catch (_) {
+        const input = document.createElement('input');
+        input.value = 'paggustintomas@gmail.com';
+        document.body.appendChild(input); input.select(); document.execCommand('copy'); input.remove();
+      }
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>
